@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Singing Bird Coaching</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#12283a;--mut:#6b7c88;--line:#e2e8e4;--pri:#0f3b52;--acc:#f2a900;--ok:#1f9d6b;--bad:#d9482b;--soft:#e8f1f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a23;--card:#142633;--ink:#e8f0f3;--mut:#93a6b2;--line:#233a49;--pri:#7cc4e0;--soft:#1b3342}}
+:root[data-theme="dark"]{--bg:#0c1a23;--card:#142633;--ink:#e8f0f3;--mut:#93a6b2;--line:#233a49;--pri:#7cc4e0;--soft:#1b3342}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,Roboto,sans-serif;font-size:14px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+#app{max-width:480px;margin:auto;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+#splash{position:absolute;inset:0;z-index:50;background:#0f3b52;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#1d5f7e,#0f3b52 65%)}
+#splash>*{position:relative}
+.sbird{width:170px;height:170px;animation:hop 1.1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-8px) rotate(-3deg)}}
+.beak2{transform-origin:128px 70px;animation:sing .55s ease-in-out infinite alternate}
+@keyframes sing{to{transform:rotate(14deg)}}
+.note{position:absolute;font-size:26px;color:#f2a900;opacity:0;animation:fl 2.2s ease-out infinite}
+.n1{left:62%;top:36%}.n2{left:70%;top:30%;animation-delay:.7s}.n3{left:58%;top:32%;animation-delay:1.4s}
+@keyframes fl{0%{opacity:0;transform:translate(0,10px)}20%{opacity:1}100%{opacity:0;transform:translate(40px,-80px) rotate(20deg)}}
+.t1{font-size:30px;font-weight:700;letter-spacing:3px;margin-top:6px;display:flex}
+.t1 span{opacity:0;transform:translateY(14px);animation:up .5s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.t2{margin-top:10px;font-size:12px;letter-spacing:3px;opacity:0;animation:up .8s 1.5s forwards;color:#f2a900}
+.t3{width:120px;height:2px;background:#f2a900;margin-top:12px;transform:scaleX(0);animation:wd .9s 1.2s forwards}
+@keyframes wd{to{transform:scaleX(1)}}
+.login{flex:1;overflow:auto;padding:28px 22px;display:flex;flex-direction:column;justify-content:center}
+.login .logo{width:84px;height:84px;margin:0 auto 8px;background:var(--pri);border-radius:24px;padding:8px}
+.login h1{text-align:center;font-size:22px;letter-spacing:1.5px;color:var(--pri)}
+.login p.s{text-align:center;color:var(--mut);font-size:12px;margin-bottom:22px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:6px}
+.seg button{flex:1;padding:10px;border-radius:9px;font-weight:500;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+.btn{width:100%;padding:13px;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;margin-top:16px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0c1a23}}
+.btn.acc{background:var(--acc);color:#12283a}
+.err{color:var(--bad);font-size:12px;margin-top:8px;min-height:16px}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--pri);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#0f3b52}}
+header .lg{width:34px;height:34px;background:#ffffff1f;border-radius:10px;padding:3px}
+header h2{font-size:15px;letter-spacing:1px;flex:1;line-height:1.2}
+header h2 small{display:block;font-size:10px;font-weight:400;opacity:.75;letter-spacing:0}
+.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#ffffff1f}
+.ib svg{width:20px;height:20px}
+main{flex:1;overflow:auto;padding:14px}
+h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-weight:600;flex:none}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--soft);color:var(--pri);font-weight:500}
+.pill.g{background:#1f9d6b22;color:var(--ok)}.pill.r{background:#d9482b22;color:var(--bad)}.pill.y{background:#f2a90030;color:#a46f00}
+.sm{padding:7px 12px;border-radius:9px;background:var(--pri);color:#fff;font-size:12px;font-weight:500}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .sm{color:#0c1a23}}
+.sm.o{background:var(--soft);color:var(--pri)}.sm.d{background:#d9482b22;color:var(--bad)}
+.bar{height:7px;border-radius:7px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:7px}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--mut);padding:4px 0;border-radius:10px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--pri);font-weight:600}
+nav button.on svg{stroke:var(--pri)}
+nav button.on::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--acc);margin-top:1px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lb{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.lb:last-child{border:0}
+.rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--soft);color:var(--pri)}
+.rk.r1{background:var(--acc);color:#12283a}.rk.r2{background:#c9d3d9;color:#12283a}.rk.r3{background:#e0a77a;color:#12283a}
+.hero{background:var(--pri);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0f3b52}}
+.hero b{font-size:20px;display:block}
+.sheet{position:absolute;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end}
+.sheet>div{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bird" viewBox="0 0 200 200">
+<path d="M20 168h160" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+<path d="M46 118 22 134l30-4z" fill="#f2a900"/>
+<ellipse cx="92" cy="112" rx="50" ry="42" fill="#fff"/>
+<circle cx="120" cy="72" r="30" fill="#fff"/>
+<path d="M80 100c18-6 38 4 40 24-18 10-42 4-48-12z" fill="#f2a900"/>
+<circle cx="128" cy="66" r="5" fill="#0f3b52"/><circle cx="130" cy="64" r="1.6" fill="#fff"/>
+<path d="M146 62l26-2-22 12z" fill="#e4572e"/>
+<g class="beak2"><path d="M146 74l24 8-26 2z" fill="#e4572e"/></g>
+<path d="M96 152v14M112 152v14" stroke="#e4572e" stroke-width="4" stroke-linecap="round"/>
+<path d="M106 40c4-10 10-12 16-10" stroke="#f2a900" stroke-width="4" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="b2" viewBox="0 0 200 200"><use href="#bird"/></symbol>
+</defs></svg>
+<div id="app"></div>
+<script>
+var K='singingbird_v1',D,S={role:null,tab:'stu',roll:null},$=function(x){return document.getElementById(x)};
+var IC={form:'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h6',result:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',papers:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 21V5 M9 8h6',meet:'M4 6h16v14H4z M4 11h16 M8 3v4 M16 3v4',fees:'M7 5h10 M7 9h10 M7 5c6 0 6 8 0 8l8 7',att:'M4 12l5 5L20 6',stu:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M17 11a3 3 0 1 0 0-6 M18 14c2 .5 3 2.5 3 6',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4',out:'M9 4H5v16h4 M16 8l4 4-4 4 M20 12H9'};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24">'+IC[n].split(' M').map(function(p,i){return '<path d="'+(i?'M':'')+p+'"/>'}).join('')+'</svg>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function seed(){var n=[['Aarav Sharma','10','Rakesh Sharma'],['Diya Verma','10','Sunil Verma'],['Kabir Patel','9','Mahesh Patel'],['Meera Joshi','11','Anil Joshi'],['Rohan Yadav','9','Dinesh Yadav'],['Sneha Gupta','10','Ramesh Gupta']],sc=[92,88,74,81,67,95];
+return{pin:'1234',seq:106,students:n.map(function(x,i){return{roll:String(101+i),name:x[0],cls:x[1],parent:x[2],phone:'98270000'+(10+i),addr:'Bhopal',fee:{total:12000,paid:[12000,8000,4000,12000,6000,10000][i]},att:{},res:[{exam:'Unit Test 1',m:sc[i],max:100},{exam:'Unit Test 2',m:Math.max(40,sc[i]-3+i),max:100}]}}),
+apps:[{id:1,name:'Priya Singh',phone:'9827011111',cls:'10',st:'Pending'}],papers:[{t:'Maths Board Paper',y:'2024',c:'10'},{t:'Science Board Paper',y:'2023',c:'10'}],meets:[],notes:[{t:'Fees due',x:'Is mahine ki fees 25 tarikh tak jama karein.',d:new Date().toLocaleDateString('en-IN')}]}}
+try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!D.students)D=seed();
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function pct(s){if(!s.res.length)return 0;var t=0;s.res.forEach(function(r){t+=r.m/r.max*100});return Math.round(t/s.res.length*10)/10}
+function top(n){return D.students.filter(function(s){return s.res.length}).sort(function(a,b){return pct(b)-pct(a)}).slice(0,n)}
+function today(){return new Date().toISOString().slice(0,10)}
+function attPct(s){var k=Object.keys(s.att);if(!k.length)return null;return Math.round(k.filter(function(d){return s.att[d]=='P'}).length/k.length*100)}
+function ini(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
+function board(me){var t=top(5);if(!t.length)return '<div class="empty">Abhi koi result nahi hai</div>';
+return '<div class="card">'+t.map(function(s,i){return '<div class="lb"><div class="rk '+(i<3?'r'+(i+1):'')+'">'+(i+1)+'</div><div class="grow"><b'+(me&&me==s.roll?' style="color:var(--pri)"':'')+'>'+esc(s.name)+'</b><div class="mut">Class '+esc(s.cls)+'</div></div><b>'+pct(s)+'%</b></div>'}).join('')+'</div>'}
+/* splash */
+function splash(){var l='SINGING BIRD'.split('').map(function(c,i){return '<span style="animation-delay:'+(.3+i*.08)+'s">'+(c==' '?'&nbsp;':c)+'</span>'}).join('');
+return '<div id="splash"><div class="sky"></div><div style="position:relative"><svg class="sbird"><use href="#bird"/></svg><span class="note n1">&#9835;</span><span class="note n2">&#9834;</span><span class="note n3">&#9836;</span></div><div class="t1">'+l+'</div><div class="t3"></div><div class="t2">BY SHAILENDRA GUPTA</div></div>'}
+/* login */
+var LM='t';
+function login(){return '<div class="login"><div class="logo"><svg width="100%" height="100%"><use href="#bird"/></svg></div><h1>SINGING BIRD</h1><p class="s">Coaching Institute &middot; Shailendra Gupta</p><div class="seg"><button class="'+(LM=='t'?'on':'')+'" onclick="LM=\'t\';draw()">Teacher</button><button class="'+(LM=='s'?'on':'')+'" onclick="LM=\'s\';draw()">Student</button></div>'+(LM=='t'?'<label>Teacher PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN daalein">':'<label>Roll number</label><input id="rl" inputmode="numeric" placeholder="Apna roll number daalein">')+'<button class="btn" onclick="go()">Login</button><div class="err" id="er"></div>'+(LM=='t'?'<p class="mut" style="text-align:center">Pehli baar ka PIN: 1234</p>':'')+'</div>'}
+function go(){if(LM=='t'){if($('pin').value==D.pin){S.role='t';S.tab='stu';draw()}else $('er').textContent='PIN galat hai. Dobara try karein.'}else{var r=$('rl').value.trim(),s=D.students.filter(function(x){return x.roll==r})[0];if(s){S.role='s';S.roll=r;draw()}else $('er').textContent='Yeh roll number nahi mila. Teacher se confirm karein.'}}
+function logout(){S.role=null;draw()}
+/* shell */
+var TABS=[['form','Form'],['result','Result'],['papers','Papers'],['meet','Meet'],['fees','Fees'],['att','Attend'],['stu','Students']];
+function head(sub){return '<header><div class="lg"><svg width="100%" height="100%"><use href="#bird"/></svg></div><h2>SINGING BIRD<small>'+sub+'</small></h2>'+(S.role=='t'?'<button class="ib" aria-label="Search" onclick="srch()">'+ic('search')+'</button>':'')+'<button class="ib" aria-label="Logout" onclick="logout()">'+ic('out')+'</button></header>'}
+function draw(){var a=$('app'),h='';
+if(!S.role){a.innerHTML=(window._sp?'':splash())+login();return}
+if(S.role=='s'){var s=D.students.filter(function(x){return x.roll==S.roll})[0];
+h=head('Student')+'<main><div class="hero"><span class="mut" style="color:#ffffffb0">Welcome</span><b>'+esc(s.name)+'</b><span style="font-size:12px;opacity:.8">Roll no. '+esc(s.roll)+'</span></div><h3>Mera Result</h3>'+(s.res.length?s.res.map(function(r){return '<div class="card row"><div class="grow"><b>'+esc(r.exam)+'</b><div class="bar"><i style="width:'+(r.m/r.max*100)+'%"></i></div></div><b>'+r.m+'/'+r.max+'</b></div>'}).join(''):'<div class="empty">Result abhi upload nahi hua</div>')+'<h3 style="margin-top:16px">Top Students</h3>'+board(S.roll)+'</main>';a.innerHTML=h;return}
+h=head('Teacher panel')+'<main id="m"></main><nav>'+TABS.map(function(t){return '<button class="'+(S.tab==t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';draw()">'+ic(t[0])+t[1]+'</button>'}).join('')+'</nav>';
+a.innerHTML=h;$('m').innerHTML=V[S.tab]()}
+/* sheet */
+var CB;
+function sheet(title,fields,cb,btn){CB=cb;var d=document.createElement('div');d.className='sheet';d.id='sh';d.onclick=function(e){if(e.target==d)closeSh()};
+d.innerHTML='<div><h3>'+title+'</h3>'+fields.map(function(f){return '<label>'+f[1]+'</label>'+(f[2]=='sel'?'<select id="f_'+f[0]+'">'+f[3].map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')+'</select>':'<input id="f_'+f[0]+'" type="'+(f[2]||'text')+'" value="'+esc(f[3]||'')+'">')}).join('')+'<div class="err" id="fe"></div><button class="btn" onclick="sub()">'+(btn||'Save')+'</button><button class="btn" style="background:var(--soft);color:var(--ink);margin-top:8px" onclick="closeSh()">Cancel</button></div>';
+$('app').appendChild(d)}
+function closeSh(){var s=$('sh');if(s)s.remove()}
+function sub(){var v={},ok=true;document.querySelectorAll('#sh [id^=f_]').forEach(function(e){v[e.id.slice(2)]=e.value.trim()});
+var r=CB(v);if(r){$('fe').textContent=r;return}save();closeSh();draw()}
+function sOpts(){return D.students.map(function(s){return [s.roll,s.name+' ('+s.roll+')']})}
+/* views */
+var V={};
+V.stu=function(){return '<h3>Student Data <button class="sm" onclick="addS()">+ Add</button></h3>'+(D.students.length?D.students.map(function(s){return '<div class="card row" onclick="detail(\''+s.roll+'\')"><div class="av">'+esc(ini(s.name))+'</div><div class="grow"><b>'+esc(s.name)+'</b><div class="mut">Roll '+esc(s.roll)+' &middot; Class '+esc(s.cls)+'</div></div><span class="pill">'+pct(s)+'%</span></div>'}).join(''):'<div class="empty">Koi student nahi hai. + Add dabayein.</div>')}
+function addS(app){sheet('Naya student',[['name','Naam'],['cls','Class'],['parent','Parent ka naam'],['phone','Phone','tel'],['addr','Address'],['total','Total fees (&#8377;)','number','12000']],function(v){if(!v.name||!v.cls)return 'Naam aur class zaroori hai.';D.students.push({roll:String(D.seq++),name:v.name,cls:v.cls,parent:v.parent,phone:v.phone,addr:v.addr,fee:{total:+v.total||0,paid:0},att:{},res:[]})},'Add student')}
+function detail(r){var s=D.students.filter(function(x){return x.roll==r})[0],ap=attPct(s),f=s.fee;closeSh();var d=document.createElement('div');d.className='sheet';d.id='sh';d.onclick=function(e){if(e.target==d)closeSh()};
+d.innerHTML='<div><div class="row" style="margin-bottom:10px"><div class="av">'+esc(ini(s.name))+'</div><div class="grow"><b style="font-size:16px">'+esc(s.name)+'</b><div class="mut">Roll '+esc(s.roll)+' &middot; Class '+esc(s.cls)+'</div></div></div><div class="card">'+[['Parent',s.parent],['Phone',s.phone],['Address',s.addr],['Fees jama','&#8377;'+f.paid+' / &#8377;'+f.total],['Baaki','&#8377;'+(f.total-f.paid)],['Attendance',ap==null?'Abhi nahi':ap+'%'],['Average',pct(s)+'%']].map(function(k){return '<div class="kv"><span class="mut">'+k[0]+'</span><b>'+(k[0]=='Fees jama'||k[0]=='Baaki'||k[0]=='Average'||k[0]=='Attendance'?k[1]:esc(k[1]))+'</b></div>'}).join('')+'</div><b>Results</b>'+(s.res.length?s.res.map(function(x){return '<div class="kv"><span>'+esc(x.exam)+'</span><b>'+x.m+'/'+x.max+'</b></div>'}).join(''):'<p class="mut">Koi result nahi</p>')+'<button class="btn" style="background:var(--soft);color:var(--ink)" onclick="closeSh()">Close</button><button class="btn" style="background:#d9482b22;color:var(--bad);margin-top:8px" onclick="delS(\''+s.roll+'\')">Delete student</button></div>';$('app').appendChild(d)}
+function delS(r){if(!confirm_ok(r))return}
+function confirm_ok(r){var b=event.target;if(b.dataset.s){D.students=D.students.filter(function(x){return x.roll!=r});save();closeSh();draw();return true}b.dataset.s=1;b.textContent='Pakka delete? Dobara dabayein';return false}
+function srch(){closeSh();var d=document.createElement('div');d.className='sheet';d.id='sh';d.style.alignItems='flex-start';d.onclick=function(e){if(e.target==d)closeSh()};
+d.innerHTML='<div style="border-radius:0 0 20px 20px;height:80%"><input id="q" placeholder="Student ka naam ya roll no." oninput="sres()" autofocus><div id="sr" style="margin-top:10px"></div></div>';$('app').appendChild(d);sres();$('q').focus()}
+function sres(){var q=$('q').value.toLowerCase().trim(),l=D.students.filter(function(s){return !q||s.name.toLowerCase().indexOf(q)>-1||s.roll.indexOf(q)>-1});
+$('sr').innerHTML=l.length?l.map(function(s){return '<div class="card row" onclick="detail(\''+s.roll+'\')"><div class="av">'+esc(ini(s.name))+'</div><div class="grow"><b>'+esc(s.name)+'</b><div class="mut">Roll '+esc(s.roll)+' &middot; Class '+esc(s.cls)+'</div></div></div>'}).join(''):'<div class="empty">Is naam ka koi student nahi mila</div>'}
+V.form=function(){return '<h3>Application Forms <button class="sm" onclick="addA()">+ New</button></h3>'+(D.apps.length?D.apps.map(function(a){return '<div class="card"><div class="row"><div class="grow"><b>'+esc(a.name)+'</b><div class="mut">Class '+esc(a.cls)+' &middot; '+esc(a.phone)+'</div></div><span class="pill '+(a.st=='Pending'?'y':'g')+'">'+a.st+'</span></div>'+(a.st=='Pending'?'<div class="row" style="margin-top:10px"><button class="sm" onclick="acc('+a.id+')">Admission do</button><button class="sm d" onclick="rmA('+a.id+')">Hatao</button></div>':'')+'</div>'}).join(''):'<div class="empty">Koi form nahi aaya</div>')}
+function addA(){sheet('Admission form',[['name','Student ka naam'],['phone','Phone','tel'],['cls','Class']],function(v){if(!v.name||!v.cls)return 'Naam aur class bharein.';D.apps.push({id:Date.now(),name:v.name,phone:v.phone,cls:v.cls,st:'Pending'})},'Form jama karein')}
+function acc(id){var a=D.apps.filte

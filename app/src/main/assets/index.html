@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Singing Bird Coaching</title>
+<meta name="claude:search" content="Singing Bird is a coaching institute management app by Shailendra Gupta. Teachers manage admission forms, results, previous year papers, appointments, fees, attendance and student data with name search. Students log in with roll number to see only their result and the top-students leaderboard. Mobile app style with bottom navigation.">
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#12283a;--mut:#6b7c88;--line:#e2e8e4;--pri:#0f3b52;--acc:#f2a900;--ok:#1f9d6b;--bad:#d9482b;--soft:#e8f1f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a23;--card:#142633;--ink:#e8f0f3;--mut:#93a6b2;--line:#233a49;--pri:#7cc4e0;--soft:#1b3342}}
@@ -86,6 +87,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 .kv:last-child{border:0}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
+<script>window.onerror=function(m,u,l){document.body.insertAdjacentHTML('beforeend','<pre style="position:fixed;inset:0;z-index:99;background:#fff;color:#c00;padding:16px;white-space:pre-wrap">Error: '+m+' (line '+l+')</pre>')}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -116,11 +118,11 @@ try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!D||!D.students)D=seed();
 function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function pct(s){if(!s.res.length)return 0;var t=0;s.res.forEach(function(r){t+=r.m/r.max*100});return Math.round(t/s.res.length*10)/10}
-function top(n){return D.students.filter(function(s){return s.res.length}).sort(function(a,b){return pct(b)-pct(a)}).slice(0,n)}
+function topN(n){return D.students.filter(function(s){return s.res.length}).sort(function(a,b){return pct(b)-pct(a)}).slice(0,n)}
 function today(){return new Date().toISOString().slice(0,10)}
 function attPct(s){var k=Object.keys(s.att);if(!k.length)return null;return Math.round(k.filter(function(d){return s.att[d]=='P'}).length/k.length*100)}
 function ini(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
-function board(me){var t=top(5);if(!t.length)return '<div class="empty">Abhi koi result nahi hai</div>';
+function board(me){var t=topN(5);if(!t.length)return '<div class="empty">Abhi koi result nahi hai</div>';
 return '<div class="card">'+t.map(function(s,i){return '<div class="lb"><div class="rk '+(i<3?'r'+(i+1):'')+'">'+(i+1)+'</div><div class="grow"><b'+(me&&me==s.roll?' style="color:var(--pri)"':'')+'>'+esc(s.name)+'</b><div class="mut">Class '+esc(s.cls)+'</div></div><b>'+pct(s)+'%</b></div>'}).join('')+'</div>'}
 /* splash */
 function splash(){var l='SINGING BIRD'.split('').map(function(c,i){return '<span style="animation-delay:'+(.3+i*.08)+'s">'+(c==' '?'&nbsp;':c)+'</span>'}).join('');
@@ -162,4 +164,23 @@ function sres(){var q=$('q').value.toLowerCase().trim(),l=D.students.filter(func
 $('sr').innerHTML=l.length?l.map(function(s){return '<div class="card row" onclick="detail(\''+s.roll+'\')"><div class="av">'+esc(ini(s.name))+'</div><div class="grow"><b>'+esc(s.name)+'</b><div class="mut">Roll '+esc(s.roll)+' &middot; Class '+esc(s.cls)+'</div></div></div>'}).join(''):'<div class="empty">Is naam ka koi student nahi mila</div>'}
 V.form=function(){return '<h3>Application Forms <button class="sm" onclick="addA()">+ New</button></h3>'+(D.apps.length?D.apps.map(function(a){return '<div class="card"><div class="row"><div class="grow"><b>'+esc(a.name)+'</b><div class="mut">Class '+esc(a.cls)+' &middot; '+esc(a.phone)+'</div></div><span class="pill '+(a.st=='Pending'?'y':'g')+'">'+a.st+'</span></div>'+(a.st=='Pending'?'<div class="row" style="margin-top:10px"><button class="sm" onclick="acc('+a.id+')">Admission do</button><button class="sm d" onclick="rmA('+a.id+')">Hatao</button></div>':'')+'</div>'}).join(''):'<div class="empty">Koi form nahi aaya</div>')}
 function addA(){sheet('Admission form',[['name','Student ka naam'],['phone','Phone','tel'],['cls','Class']],function(v){if(!v.name||!v.cls)return 'Naam aur class bharein.';D.apps.push({id:Date.now(),name:v.name,phone:v.phone,cls:v.cls,st:'Pending'})},'Form jama karein')}
-function acc(id){var a=D.apps.filte
+function acc(id){var a=D.apps.filter(function(x){return x.id==id})[0];a.st='Admitted';D.students.push({roll:String(D.seq++),name:a.name,cls:a.cls,parent:'',phone:a.phone,addr:'',fee:{total:12000,paid:0},att:{},res:[]});save();draw()}
+function rmA(id){D.apps=D.apps.filter(function(x){return x.id!=id});save();draw()}
+V.result=function(){return '<h3>Top Students</h3>'+board()+'<h3 style="margin-top:14px">Results <button class="sm" onclick="addR()">+ Marks</button></h3>'+D.students.map(function(s){return s.res.map(function(r){return '<div class="card row"><div class="grow"><b>'+esc(s.name)+'</b><div class="mut">'+esc(r.exam)+'</div></div><b>'+r.m+'/'+r.max+'</b></div>'})}).join('')}
+function addR(){if(!D.students.length)return;sheet('Marks daalein',[['roll','Student','sel',sOpts()],['exam','Exam ka naam'],['m','Marks mile','number'],['max','Total marks','number','100']],function(v){var m=+v.m,x=+v.max;if(!v.exam||v.m===''||!x||m<0||m>x)return 'Exam naam aur sahi marks bharein.';D.students.filter(function(s){return s.roll==v.roll})[0].res.push({exam:v.exam,m:m,max:x})})}
+V.papers=function(){return '<h3>Previous Year Papers <button class="sm" onclick="addP()">+ Add</button></h3>'+(D.papers.length?D.papers.map(function(p,i){return '<div class="card row"><div class="av">'+ic('papers')+'</div><div class="grow"><b>'+esc(p.t)+'</b><div class="mut">'+esc(p.y)+' &middot; Class '+esc(p.c)+'</div></div><button class="sm d" onclick="D.papers.splice('+i+',1);save();draw()">Hatao</button></div>'}).join(''):'<div class="empty">Koi paper nahi hai</div>')}
+function addP(){sheet('Paper add karein',[['t','Paper ka naam'],['y','Saal','number','2024'],['c','Class']],function(v){if(!v.t)return 'Paper ka naam likhein.';D.papers.push({t:v.t,y:v.y,c:v.c})})}
+V.meet=function(){var m=D.meets.slice().sort(function(a,b){return (a.d+a.tm).localeCompare(b.d+b.tm)});return '<h3>Appointments <button class="sm" onclick="addM()">+ Book</button></h3>'+(m.length?m.map(function(x){return '<div class="card row"><div class="grow"><b>'+esc(x.n)+'</b><div class="mut">'+esc(x.d)+' &middot; '+esc(x.tm)+(x.p?' &middot; '+esc(x.p):'')+'</div></div><button class="sm d" onclick="rmM('+x.id+')">Cancel</button></div>'}).join(''):'<div class="empty">Koi appointment nahi hai</div>')}
+function addM(){sheet('Appointment book karein',[['n','Naam'],['p','Phone','tel'],['d','Tarikh','date',today()],['tm','Samay','time','11:00']],function(v){if(!v.n||!v.d)return 'Naam aur tarikh zaroori hai.';D.meets.push({id:Date.now(),n:v.n,p:v.p,d:v.d,tm:v.tm})},'Book karein')}
+function rmM(id){D.meets=D.meets.filter(function(x){return x.id!=id});save();draw()}
+V.fees=function(){var t=0,p=0;D.students.forEach(function(s){t+=s.fee.total;p+=s.fee.paid});
+return '<div class="hero"><span style="font-size:12px;opacity:.8">Total jama</span><b>&#8377;'+p+'</b><span style="font-size:12px;opacity:.8">Baaki &#8377;'+(t-p)+'</span></div><h3>Fees</h3>'+D.students.map(function(s){var f=s.fee,b=f.total-f.paid;return '<div class="card"><div class="row"><div class="grow"><b>'+esc(s.name)+'</b><div class="mut">&#8377;'+f.paid+' / &#8377;'+f.total+'</div></div>'+(b>0?'<button class="sm" onclick="pay(\''+s.roll+'\')">Jama</button>':'<span class="pill g">Paid</span>')+'</div><div class="bar"><i style="width:'+(f.total?f.paid/f.total*100:0)+'%"></i></div></div>'}).join('')+'<h3 style="margin-top:14px">Notifications <button class="sm" onclick="addN()">+ Naya</button></h3>'+D.notes.map(function(n,i){return '<div class="card"><div class="row"><b class="grow">'+esc(n.t)+'</b><span class="mut">'+esc(n.d)+'</span></div><div class="mut" style="margin-top:4px">'+esc(n.x)+'</div><button class="sm d" style="margin-top:8px" onclick="D.notes.splice('+i+',1);save();draw()">Hatao</button></div>'}).join('')}
+function pay(r){var s=D.students.filter(function(x){return x.roll==r})[0];sheet('Fees jama - '+esc(s.name),[['a','Rakam (&#8377;)','number']],function(v){var a=+v.a;if(!a||a<0)return 'Sahi rakam daalein.';if(a>s.fee.total-s.fee.paid)return 'Rakam baaki fees se zyada hai.';s.fee.paid+=a})}
+function addN(){sheet('Naya notification',[['t','Title'],['x','Message']],function(v){if(!v.t)return 'Title likhein.';D.notes.unshift({t:v.t,x:v.x,d:new Date().toLocaleDateString('en-IN')})},'Post karein')}
+V.att=function(){var d=today();return '<h3>Attendance <span class="mut">'+d+'</span></h3>'+(D.students.length?D.students.map(function(s){var v=s.att[d],a=attPct(s);return '<div class="card row"><div class="grow"><b>'+esc(s.name)+'</b><div class="mut">Class '+esc(s.cls)+' &middot; '+(a==null?'--':a+'%')+'</div></div><button class="sm '+(v=='P'?'':'o')+'" onclick="mk(\''+s.roll+'\',\'P\')">P</button><button class="sm '+(v=='A'?'d':'o')+'" style="'+(v=='A'?'background:var(--bad);color:#fff':'')+'" onclick="mk(\''+s.roll+'\',\'A\')">A</button></div>'}).join(''):'<div class="empty">Pehle student add karein</div>')}
+function mk(r,v){D.students.filter(function(s){return s.roll==r})[0].att[today()]=v;save();var y=$('m').scrollTop;draw();$('m').scrollTop=y}
+draw();
+setTimeout(function(){var s=$('splash');if(s){s.classList.add('out');window._sp=1;setTimeout(function(){s.remove()},650)}},3600);
+</script>
+</body>
+</html>

@@ -6,14 +6,7 @@
 <title>Singing Bird Coaching</title>
 <meta name="claude:search" content="Singing Bird is a coaching institute management app by Shailendra Gupta. Teachers manage admission forms, results, previous year papers, appointments, fees, attendance and student data with name search. Students log in with roll number to see only their result and the top-students leaderboard. Mobile app style with bottom navigation.">
 <style>
-:root{--bg:#f4f6f3;--card:#fff;--ink:#12283a;--mut:#6b7c88;--line:#e2e8e4;--pri:#0f3b52;--acc:#f2a900;--ok:#1f9d6b;--bad:#d9482b;--soft:#e8f1f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-```[span_1](start_span)[span_1](end_span)
-
-**Nayi line (ise paste kar dein):**
-```css
 :root{--bg:#f2f8f7;--card:#fff;--ink:#0b2f35;--mut:#5d787c;--line:#d8eae7;--pri:#00897b;--acc:#ff9800;--ok:#1f9d6b;--bad:#d9482b;--soft:#e0f2f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a23;--card:#142633;--ink:#e8f0f3;--mut:#93a6b2;--line:#233a49;--pri:#7cc4e0;--soft:#1b3342}}
-:root[data-theme="dark"]{--bg:#0c1a23;--card:#142633;--ink:#e8f0f3;--mut:#93a6b2;--line:#233a49;--pri:#7cc4e0;--soft:#1b3342}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,Roboto,sans-serif;font-size:14px}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -39,13 +32,23 @@ label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
 .t2{margin-top:10px;font-size:12px;letter-spacing:3px;opacity:0;animation:up .8s 1.5s forwards;color:#f2a900}
 .t3{width:120px;height:2px;background:#f2a900;margin-top:12px;transform:scaleX(0);animation:wd .9s 1.2s forwards}
 @keyframes wd{to{transform:scaleX(1)}}
-.login{flex:1;overflow:auto;padding:28px 22px;display:flex;flex-direction:column;justify-content:center}
-.login .logo{width:84px;height:84px;margin:0 auto 8px;background:var(--pri);border-radius:24px;padding:8px}
-.login h1{text-align:center;font-size:22px;letter-spacing:1.5px;color:var(--pri)}
-.login p.s{text-align:center;color:var(--mut);font-size:12px;margin-bottom:22px}
-.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:6px}
-.seg button{flex:1;padding:10px;border-radius:9px;font-weight:500;color:var(--mut)}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+.login{flex:1;overflow:auto;padding:24px 14px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 10% 0%,#bfe8e2 0%,#f2f8f7 40%,#fff 75%,#ffedd5 100%)}
+.login-brand{text-align:center;margin-bottom:16px}
+.login-brand img{width:110px;height:110px;object-fit:contain;border-radius:22px;background:#fff;padding:6px;box-shadow:0 6px 20px #00897b22}
+.login-brand h1{font-size:24px;color:#0b2f35;margin-top:8px}
+.login-brand p{font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.lcard{background:#fffffff0;border:1px solid var(--line);border-radius:18px;padding:16px 10px;box-shadow:0 8px 24px #005f5612;text-align:center}
+.lcard .licon{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:20px;color:#fff}
+.lcard.tc .licon{background:linear-gradient(135deg,#26a69a,#00796b)}
+.lcard.st .licon{background:linear-gradient(135deg,#ffb74d,#f57c00)}
+.lcard h2{font-size:15px;color:#0b2f35}
+.lcard small{font-size:11px;color:var(--mut);display:block;margin-bottom:8px}
+.lcard input{padding:9px 8px;font-size:13px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.lcard .lbtn{width:100%;padding:10px;border-radius:10px;color:#fff;font-weight:600;margin-top:10px}
+.lcard.tc .lbtn{background:linear-gradient(90deg,#00897b,#00695c)}
+.lcard.st .lbtn{background:linear-gradient(90deg,#ffa726,#f57c00)}
+.or-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--mut);font-size:9px;font-weight:700;display:grid;place-items:center;z-index:2}
 .btn{width:100%;padding:13px;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;margin-top:16px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0c1a23}}
 .btn.acc{background:var(--acc);color:#12283a}
